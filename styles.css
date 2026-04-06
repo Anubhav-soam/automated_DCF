@@ -1,0 +1,196 @@
+:root {
+  --bg: #070b14;
+  --line: #243452;
+  --text: #ecf2ff;
+  --muted: #a9bddf;
+  --accent: #8e6dff;
+  --accent-strong: #4f7cff;
+  --danger-text: #ffbbbb;
+  --danger-bg: rgba(255, 90, 90, 0.2);
+  --panel: rgba(11, 18, 35, 0.76);
+  --panel-strong: rgba(16, 26, 48, 0.9);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(120, 99, 255, 0.26), transparent 40%),
+    radial-gradient(circle at 88% 6%, rgba(43, 133, 255, 0.24), transparent 35%),
+    linear-gradient(155deg, #0b1020 0%, #060a12 56%, #080f19 100%);
+  color: var(--text);
+  padding: 24px;
+}
+
+.page { width: min(1320px, 100%); margin: 0 auto; }
+
+.card {
+  background: linear-gradient(165deg, rgba(17, 25, 47, 0.95) 0%, rgba(11, 18, 35, 0.9) 65%);
+  border: 1px solid rgba(103, 133, 196, 0.32);
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+  padding: 22px;
+}
+
+.title {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 0.3px;
+}
+
+.subtitle {
+  margin: 8px 0 18px;
+  color: var(--muted);
+}
+
+.panel {
+  border: 1px solid rgba(89, 117, 175, 0.3);
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.controls { display: grid; gap: 10px; }
+.controls.two-col { grid-template-columns: repeat(3, minmax(220px, 1fr)); }
+
+label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #bfd0f0; }
+
+input, button {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 10px 11px;
+  font-size: 14px;
+}
+
+input {
+  background: rgba(11, 20, 38, 0.95);
+  color: var(--text);
+}
+
+input:focus {
+  outline: none;
+  border-color: #89a1ff;
+  box-shadow: 0 0 0 3px rgba(137, 161, 255, 0.2);
+}
+
+button {
+  border: none;
+  background: linear-gradient(115deg, var(--accent) 0%, var(--accent-strong) 100%);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.actions { margin-top: 12px; }
+
+.status {
+  margin-bottom: 10px;
+  border: 1px solid #4d69a3;
+  border-radius: 12px;
+  padding: 10px;
+  background: rgba(98, 129, 236, 0.16);
+}
+
+.status.error {
+  border-color: #9a3a3a;
+  color: var(--danger-text);
+  background: var(--danger-bg);
+}
+
+.defaults-chip {
+  margin-bottom: 14px;
+  border: 1px solid #5871bf;
+  border-radius: 12px;
+  padding: 10px;
+  color: #cce0ff;
+  background: rgba(85, 116, 214, 0.2);
+  font-size: 13px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.summary-grid div {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(92, 117, 172, 0.34);
+  border-radius: 12px;
+  padding: 10px;
+  background: var(--panel-strong);
+}
+
+.summary-grid strong { font-size: 12px; color: #b7c9ec; margin-bottom: 6px; }
+.summary-grid span { font-size: 17px; font-weight: 700; }
+
+.mt12 { margin-top: 12px; }
+
+.table-wrap { overflow: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 850px;
+}
+
+th, td {
+  border: 1px solid #253758;
+  padding: 8px;
+  white-space: nowrap;
+  text-align: right;
+}
+
+th {
+  background: #1f3155;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+td:first-child, th:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  background: #172947;
+  z-index: 1;
+}
+
+.tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+
+.tab-btn {
+  border: 1px solid #385588;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: #d5e5ff;
+  background: #172742;
+}
+
+.tab-btn.active { background: linear-gradient(180deg, var(--accent), var(--accent-strong)); color: #fff; }
+
+.statement-panel { display: none; }
+.statement-panel.active { display: block; }
+
+.empty { color: var(--muted); }
+.hidden { display: none; }
+
+@media (max-width: 980px) {
+  .controls.two-col,
+  .summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .controls.two-col,
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
